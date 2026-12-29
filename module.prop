@@ -1,0 +1,10 @@
+abkSchema=1
+abkType=fix
+id=erofs_lz4_margin
+name=EROFS LZ4 In-place Margin Fix
+version=1.0.0
+versionCode=100
+author=UmiSlat
+description=将 EROFS LZ4 就地解压余量公式中的常数从 32 提高到 65，适用于受影响的内核。
+priority=50
+abkTargets=gki,custom_source,oneplus

@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "steps": [
+    {
+      "op": "replace",
+      "path": "common/fs/erofs/decompressor.c",
+      "when": {
+        "file": "fs/erofs/decompressor.c",
+        "contains": "#define LZ4_DECOMPRESS_INPLACE_MARGIN"
+      },
+      "unless": {
+        "file": "fs/erofs/decompressor.c",
+        "contains": "(((srcsize) >> 8) + 65)"
+      },
+      "old": "(((srcsize) >> 8) + 32)",
+      "new": "(((srcsize) >> 8) + 65)"
+    },
+    {
+      "op": "replace",
+      "path": "common/include/linux/lz4.h",
+      "when": {
+        "file": "include/linux/lz4.h",
+        "contains": "#define LZ4_DECOMPRESS_INPLACE_MARGIN"
+      },
+      "unless": {
+        "file": "include/linux/lz4.h",
+        "contains": "(((compressedSize) >> 8) + 65)"
+      },
+      "old": "(((compressedSize) >> 8) + 32)",
+      "new": "(((compressedSize) >> 8) + 65)"
+    },
+    {
+      "op": "replace",
+      "path": "common/include/linux/lz4.h",
+      "unless": {
+        "file": "fs/erofs/decompressor.c",
+        "contains": "#define LZ4_DECOMPRESS_INPLACE_MARGIN"
+      },
+      "old": "#define LZ4_DECOMPRESS_INPLACE_MARGIN",
+      "new": "#define LZ4_DECOMPRESS_INPLACE_MARGIN"
+    }
+  ]
+}
